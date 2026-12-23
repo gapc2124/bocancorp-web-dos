@@ -18,12 +18,12 @@ const FOOTER_TEXTS: any = {
     contactHeader: "Contacto Global",
     countries: {
       usa: "USA:",
-      peru: "Perú:",
+      aruba: "Aruba:",
       colombia: "Colombia:"
     },
     addresses: {
       usa: "2201 Cooperative Way Suite 600, Herndon, VA 20171, United States",
-      peru: "15012 Avenida Huarochirí 333, La Molina, Lima, Perú",
+      aruba: "Pos Chiquito 53 U, Aruba",
       colombia: "Carrera 35 No. 15 B 35. Edificio Prisma, Oficina 9912. Medellin, Antioquia, Colombia"
     },
     followUs: "Síguenos",
@@ -39,12 +39,12 @@ const FOOTER_TEXTS: any = {
     contactHeader: "Global Contact",
     countries: {
       usa: "USA:",
-      peru: "Peru:",
+      aruba: "Aruba:",
       colombia: "Colombia:"
     },
     addresses: {
       usa: "2201 Cooperative Way Suite 600, Herndon, VA 20171, United States",
-      peru: "15012 Avenida Huarochirí 333, La Molina, Lima, Peru",
+      aruba: "Pos Chiquito 53 U, Aruba",
       colombia: "Carrera 35 No. 15 B 35. Edificio Prisma, Oficina 9912. Medellin, Antioquia, Colombia"
     },
     followUs: "Follow Us",
@@ -136,8 +136,8 @@ export const Footer = () => {
             <div style={{ display: 'flex', gap: '10px' }}>
               <i className="fa-solid fa-location-dot" style={{ color: '#FAA918', marginTop: '4px' }}></i>
               <div>
-                <strong>{t.countries.peru}</strong><br/>
-                {t.addresses.peru}
+                <strong>{t.countries.aruba}</strong><br/>
+                {t.addresses.aruba}
               </div>
             </div>
 
