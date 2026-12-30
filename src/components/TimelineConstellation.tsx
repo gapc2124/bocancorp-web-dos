@@ -223,7 +223,7 @@ export const TimelineConstellation = ({ isMobile }: { isMobile: boolean }) => {
             key={currentLang} // Anima al cambiar de idioma
             style={{ textAlign: 'center', marginBottom: '80px', padding: '0 20px' }}
         >
-            <h2 style={{ color: 'white', fontSize: isMobile ? '2.8rem' : '4.5rem', fontWeight: 950, textTransform: 'uppercase', letterSpacing: '2px', margin: '0 0 10px 0', lineHeight: 1 }}>
+            <h2 style={{ color: 'white', fontSize: isMobile ? 'clamp(2rem, 11.5vw, 2.8rem)' : '4.5rem', fontWeight: 950, textTransform: 'uppercase', letterSpacing: '2px', margin: '0 0 10px 0', lineHeight: 1 }}>
                 {t.mainTitle}<span style={{ color: '#00C2FF', textShadow: '0 0 30px rgba(0,194,255,0.5)' }}>{t.mainHighlight}</span>
             </h2>
 

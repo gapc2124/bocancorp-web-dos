@@ -26,10 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: 'es
 import { Suspense } from 'react';
 
 export default async function ProjectsPage() {
-  const isMobile = false;
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <ProjectsPageClient isMobile={isMobile} />
+      <ProjectsPageClient />
     </Suspense>
   );
 }

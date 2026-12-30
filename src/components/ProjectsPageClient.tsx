@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname, useRouter, useParams, useSearchParams } from 'next/navigation'; 
+import { useIsMobile } from '@/hooks/useIsMobile';
 import { ShoppingCart, Bot, CloudUpload, LayoutDashboard, Cpu, BarChart3, ArrowRight, ChevronDown, Server, Shield, Globe, CheckCircle2 } from 'lucide-react';
 
 import { Canvas, useFrame } from '@react-three/fiber'; 
@@ -265,7 +266,8 @@ const FlipCard = ({ project, isMobile, isSmall, onSelect, t }: { project: any, i
 // ==========================================
 // 5. COMPONENTE PRINCIPAL
 // ==========================================
-export const ProjectsPage = ({ isMobile }: { isMobile: boolean }) => {
+export const ProjectsPage = () => {
+  const isMobile = useIsMobile(1024);
   const router = useRouter();
   const navigate = (path: string) => router.push(path);
   const searchParams = useSearchParams();

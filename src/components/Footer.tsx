@@ -2,6 +2,8 @@
 import React from 'react'; 
 import { Canvas } from '@react-three/fiber';
 import Link from 'next/link';
+import { Facebook, Instagram, Linkedin, Mail, MapPin } from 'lucide-react';
+import { useIsMobile } from '@/hooks/useIsMobile';
 import { useParams } from 'next/navigation'; 
 import { Auroras } from './Auroras';
  
@@ -53,7 +55,7 @@ const FOOTER_TEXTS: any = {
 };
 
 export const Footer = () => {
-  const isMobileLayout = () => typeof window !== 'undefined' && window.innerWidth < 768;
+  const isMobile = useIsMobile(768);
 
   // LÓGICA DE IDIOMA CON URL
   const { lang: urlLang } = useParams();
@@ -120,13 +122,13 @@ export const Footer = () => {
             
             {/* Email */}
             <a href="mailto:contact@bocancorporation.com" style={{ color: 'white', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 500 }}>
-              <i className="fa-solid fa-envelope" style={{ color: '#FAA918' }}></i>
+              <Mail size={18} color="#FAA918" style={{ flexShrink: 0 }} />
               contact@bocancorporation.com
             </a>
 
             {/* Direcciones */}
             <div style={{ display: 'flex', gap: '10px' }}>
-              <i className="fa-solid fa-location-dot" style={{ color: '#FAA918', marginTop: '4px' }}></i>
+              <MapPin size={18} color="#FAA918" style={{ flexShrink: 0, marginTop: '3px' }} />
               <div>
                 <strong>{t.countries.usa}</strong><br/>
                 {t.addresses.usa}
@@ -134,7 +136,7 @@ export const Footer = () => {
             </div>
 
             <div style={{ display: 'flex', gap: '10px' }}>
-              <i className="fa-solid fa-location-dot" style={{ color: '#FAA918', marginTop: '4px' }}></i>
+              <MapPin size={18} color="#FAA918" style={{ flexShrink: 0, marginTop: '3px' }} />
               <div>
                 <strong>{t.countries.aruba}</strong><br/>
                 {t.addresses.aruba}
@@ -142,7 +144,7 @@ export const Footer = () => {
             </div>
 
             <div style={{ display: 'flex', gap: '10px' }}>
-              <i className="fa-solid fa-location-dot" style={{ color: '#FAA918', marginTop: '4px' }}></i>
+              <MapPin size={18} color="#FAA918" style={{ flexShrink: 0, marginTop: '3px' }} />
               <div>
                 <strong>{t.countries.colombia}</strong><br/>
                 {t.addresses.colombia}
@@ -153,14 +155,14 @@ export const Footer = () => {
         </div>
 
         {/* COLUMNA 3: REDES Y COPYRIGHT */}
-        <div style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: isMobileLayout() ? 'left' : 'right' }}>
+        <div style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: isMobile ? 'left' : 'right' }}>
           <div>
             <h3 style={{ fontSize: '1.1rem', marginBottom: '25px', fontWeight: 600 }}>{t.followUs}</h3>
             {/* 👇 ENLACES DE REDES SOCIALES ACTUALIZADOS */}
-            <div style={{ display: 'flex', gap: '15px', justifyContent: isMobileLayout() ? 'flex-start' : 'flex-end', marginBottom: '30px' }}>
-              <SocialIcon icon="fa-facebook-f" href="https://www.facebook.com/profile.php?id=61551411010057" />
-              <SocialIcon icon="fa-linkedin-in" href="https://www.linkedin.com/company/bocancorp/" />
-              <SocialIcon icon="fa-instagram" href="https://www.instagram.com/bocancorp/" />
+            <div style={{ display: 'flex', gap: '15px', justifyContent: isMobile ? 'flex-start' : 'flex-end', marginBottom: '30px' }}>
+              <SocialIcon icon={<Facebook size={20} />} label="Facebook" href="https://www.facebook.com/profile.php?id=61551411010057" />
+              <SocialIcon icon={<Linkedin size={20} />} label="LinkedIn" href="https://www.linkedin.com/company/bocancorp/" />
+              <SocialIcon icon={<Instagram size={20} />} label="Instagram" href="https://www.instagram.com/bocancorp/" />
             </div>
           </div>
           
@@ -185,8 +187,8 @@ export const Footer = () => {
 };
 
 // 👇 COMPONENTE ACTUALIZADO CON PROP href
-const SocialIcon = ({ icon, href }: { icon: string, href: string }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" style={{
+const SocialIcon = ({ icon, label, href }: { icon: React.ReactNode, label: string, href: string }) => (
+  <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer" style={{
     width: '45px', height: '45px', borderRadius: '12px', background: 'rgba(255,255,255,0.05)',
     display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white',
     textDecoration: 'none', transition: '0.3s', backdropFilter: 'blur(5px)',
@@ -203,6 +205,6 @@ const SocialIcon = ({ icon, href }: { icon: string, href: string }) => (
     e.currentTarget.style.color = 'white';
   }}
   >
-    <i className={`fa-brands ${icon}`} style={{ fontSize: '1.2rem' }}></i>
+    {icon}
   </a>
 );

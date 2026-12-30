@@ -129,7 +129,7 @@ const Card = ({ item, index, range, progress, isMobile }: CardProps) => {
         top: 0,
         left: 0,
         width: '100%',
-        height: '100vh', 
+        height: isMobile ? '100svh' : '100vh', 
         display: 'flex', 
         alignItems: 'center', 
         justifyContent: 'center', 
@@ -139,8 +139,8 @@ const Card = ({ item, index, range, progress, isMobile }: CardProps) => {
     >
       <div style={{
         width: isUltraNarrow ? '92%' : (isMobile ? '90%' : '75%'), 
-        // 👇 AQUÍ ESTÁ EL CAMBIO: Reducimos la altura en móviles de 86vh a 78vh
-        height: isMobile ? '78vh' : '65vh', 
+        // En celulares la tarjeta usa el alto visible (svh) para que el botón nunca quede cortado
+        height: isUltraNarrow ? 'min(calc(100svh - 105px), 660px)' : (isMobile ? '78svh' : '65vh'), 
         backgroundColor: 'rgba(10, 16, 36, 0.92)', 
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
@@ -155,7 +155,7 @@ const Card = ({ item, index, range, progress, isMobile }: CardProps) => {
         
         {/* MEDIA SECTION */}
         <div style={{
-          flex: isUltraNarrow ? '0 0 160px' : (isMobile ? '0 0 190px' : 0.8),
+          flex: isMobile ? `0 0 clamp(0px, calc(100svh - 570px), ${isUltraNarrow ? 160 : 190}px)` : 0.8,
           position: 'relative',
           width: '100%',
           backgroundImage: `url(${resolvePath(item.image)})`,
@@ -175,6 +175,7 @@ const Card = ({ item, index, range, progress, isMobile }: CardProps) => {
         {/* CONTENT SECTION */}
         <div style={{
           flex: isMobile ? '1' : 1.2, 
+          minHeight: 0,
           padding: isUltraNarrow ? '15px 18px' : (isMobile ? '20px 25px' : '30px 40px'), 
           display: 'flex',
           flexDirection: 'column',
@@ -211,8 +212,10 @@ const Card = ({ item, index, range, progress, isMobile }: CardProps) => {
            {/* Texto principal */}
            <div style={{ 
              color: '#dbe4ff', 
-             fontSize: isUltraNarrow ? '1rem' : (isMobile ? '1.1rem' : '0.95rem'), 
-             lineHeight: isMobile ? 1.4 : 1.5 
+             fontSize: isUltraNarrow ? 'clamp(0.85rem, 2.4svh, 1rem)' : (isMobile ? '1.1rem' : '0.95rem'), 
+             lineHeight: isMobile ? 1.4 : 1.5,
+             minHeight: 0,
+             overflowY: isMobile ? 'auto' : 'visible'
            }}> 
              {item.content.map((block, i) => {
                if (block.type === 'highlight') {
@@ -226,7 +229,7 @@ const Card = ({ item, index, range, progress, isMobile }: CardProps) => {
                    }}> 
                      <h4 style={{ 
                        color: 'white', 
-                       fontSize: isUltraNarrow ? '1rem' : (isMobile ? '1.1rem' : '0.95rem'), 
+                       fontSize: isUltraNarrow ? 'clamp(0.85rem, 2.4svh, 1rem)' : (isMobile ? '1.1rem' : '0.95rem'), 
                        fontWeight: 800, 
                        marginBottom: '4px', 
                        textTransform: 'uppercase'

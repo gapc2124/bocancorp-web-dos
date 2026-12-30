@@ -24,6 +24,5 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: 'es
 }
 
 export default async function ContactUsPage() {
-  const isMobile = false;
-  return <ContactUsPageClient isMobile={isMobile} />;
+  return <ContactUsPageClient />;
 }

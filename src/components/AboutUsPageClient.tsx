@@ -6,6 +6,7 @@ import {
   ArrowRight, Search, PenTool, Rocket, ShieldCheck 
 } from 'lucide-react';
 import { useRouter, useParams } from 'next/navigation';
+import { useIsMobile } from '@/hooks/useIsMobile';
 import { Canvas, useFrame } from '@react-three/fiber'; // 👈 Importamos useFrame
 import * as THREE from 'three'; // 👈 Importamos THREE para las estrellas
 
@@ -147,7 +148,8 @@ const StarryBackground = () => {
     );
 };
 
-export const AboutUsPage = ({ isMobile }: { isMobile: boolean }) => {
+export const AboutUsPage = () => {
+  const isMobile = useIsMobile(1024);
   const router = useRouter();
   const navigate = (path: string) => router.push(path);
   const [activeStepBtn, setActiveStepBtn] = useState<number | null>(null);

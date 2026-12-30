@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname as useLocation, useRouter, useParams } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 
 // --- UTILIDAD PARA RUTAS ---
 const resolvePath = (path: string) => {
@@ -183,7 +183,7 @@ export const Nav = () => {
                     }}
                 >
                     {currentLang}
-                    <i className={`fa-solid fa-chevron-${isLangMenuOpen ? 'up' : 'down'}`} style={{ fontSize: '0.6rem', color: '#FAA918' }}></i>
+                    <ChevronDown size={14} color="#FAA918" style={{ transform: isLangMenuOpen ? 'rotate(180deg)' : 'none' }} />
                 </button>
 
                 {isLangMenuOpen && (
@@ -217,7 +217,7 @@ export const Nav = () => {
         <div style={{ 
           position: 'fixed', top: 0, left: 0, width: '100%', height: '100vh', 
           background: 'rgba(0, 12, 45, 0.98)', backdropFilter: 'blur(10px)', 
-          paddingTop: '120px', paddingLeft: '40px', paddingRight: '40px',
+          padding: '100px 40px 40px', overflowY: 'auto', boxSizing: 'border-box',
           zIndex: 99, display: 'flex', flexDirection: 'column', gap: '30px', alignItems: 'center'
         }}>
            {navItems.map(item => (

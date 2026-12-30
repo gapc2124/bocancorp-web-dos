@@ -26,6 +26,5 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: 'es
 }
 
 export default async function ServicesPage() {
-  const isMobile = false; // Relies on CSS media queries ideally
-  return <ServicesPageClient isMobile={isMobile} />;
+  return <ServicesPageClient />;
 }

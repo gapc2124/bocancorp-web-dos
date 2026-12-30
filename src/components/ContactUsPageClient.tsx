@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 import { useParams } from 'next/navigation'; // 👈 1. Importamos useParams
+import { useIsMobile } from '@/hooks/useIsMobile';
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
 import es from 'react-phone-number-input/locale/es'; 
@@ -92,7 +93,8 @@ const TRANSLATIONS: any = {
   }
 };
 
-export const ContactUsPage = ({ isMobile }: { isMobile: boolean }) => {
+export const ContactUsPage = () => {
+  const isMobile = useIsMobile(1024);
   // 👇 2. LEEMOS EL IDIOMA DIRECTO DE LA URL
   const { lang: urlLang } = useParams(); 
   const currentLang = urlLang === 'en' ? 'EN' : 'ES';
@@ -200,7 +202,7 @@ export const ContactUsPage = ({ isMobile }: { isMobile: boolean }) => {
           maxWidth: '1100px',
           width: '100%', display: 'flex', 
           flexDirection: isMobile ? 'column-reverse' : 'row', 
-          gap: isMobile ? '30px' : 'clamp(30px, 4vw, 60px)', alignItems: 'center'
+          gap: isMobile ? '30px' : 'clamp(30px, 4vw, 60px)', alignItems: isMobile ? 'stretch' : 'center'
       }}>
           
           {/* COLUMNA INFO */}
@@ -208,7 +210,7 @@ export const ContactUsPage = ({ isMobile }: { isMobile: boolean }) => {
               initial={{ opacity: 0, x: isMobile ? 0 : -30 }} 
               animate={{ opacity: 1, x: 0 }} 
               style={{ 
-                  flex: '0.8', backgroundColor: 'rgba(0, 12, 45, 0.4)', backdropFilter: 'blur(15px)',
+                  flex: isMobile ? 'none' : '0.8', minWidth: 0, backgroundColor: 'rgba(0, 12, 45, 0.4)', backdropFilter: 'blur(15px)',
                   padding: isMobile ? '25px' : 'clamp(30px, 3vw, 45px)', borderRadius: '24px', 
                   border: '1px solid rgba(255, 255, 255, 0.1)', boxShadow: '0 30px 60px rgba(0,0,0,0.5)',
                   overflow: 'hidden'
@@ -230,7 +232,7 @@ export const ContactUsPage = ({ isMobile }: { isMobile: boolean }) => {
                   </div>
                   <div>
                       <h4 style={{ margin: '0', fontSize: '0.8rem', color: '#ffffff', textTransform: 'uppercase', opacity: 0.6 }}>{t.info.emailTitle}</h4>
-                      <a href="mailto:contact@bocancorporation.com" style={{ color: '#00C2FF', fontWeight: 800, textDecoration: 'none' }}>contact@bocancorporation.com</a>
+                      <a href="mailto:contact@bocancorporation.com" style={{ color: '#00C2FF', fontWeight: 800, textDecoration: 'none', overflowWrap: 'anywhere' }}>contact@<wbr />bocancorporation.com</a>
                   </div>
               </div>
 
@@ -254,7 +256,7 @@ export const ContactUsPage = ({ isMobile }: { isMobile: boolean }) => {
               animate={{ opacity: 1, x: 0 }} 
               transition={{ delay: 0.2 }}
               style={{ 
-                  flex: '1.2', backgroundColor: 'rgba(255, 255, 255, 0.03)', backdropFilter: 'blur(25px)',
+                  flex: isMobile ? 'none' : '1.2', minWidth: 0, backgroundColor: 'rgba(255, 255, 255, 0.03)', backdropFilter: 'blur(25px)',
                   padding: isMobile ? '30px 20px' : 'clamp(25px, 2.5vw, 40px)', borderRadius: '24px', 
                   border: '1px solid rgba(0, 194, 255, 0.2)', boxShadow: '0 40px 100px rgba(0,0,0,0.6)'
               }}

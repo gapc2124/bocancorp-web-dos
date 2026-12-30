@@ -4,6 +4,7 @@ import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
 import { motion } from 'framer-motion';
 import { usePathname, useRouter, useParams } from 'next/navigation';
+import { useIsMobile } from '@/hooks/useIsMobile';
 
 
 import { CosmicSphere } from './CosmicSphere';
@@ -205,10 +206,10 @@ const HeroSection = ({ isMobile, title }: { isMobile: boolean, title: string }) 
        initial={{ opacity: 0 }} 
        animate={{ opacity: 1, y: [0, -10, 0] }} 
        transition={{ opacity: { duration: 1, delay: 0.5 }, y: { duration: 4, repeat: Infinity, ease: "easeInOut" } }} 
-       style={{ position: 'absolute', bottom: isMobile ? '160px' : '140px', left: 0, zIndex: 3, display: 'flex', gap: isMobile ? '20px' : '35px', justifyContent: 'center', alignItems: 'center', width: '100%', pointerEvents: 'none' }}
+       style={{ position: 'absolute', bottom: isMobile ? '160px' : '140px', left: 0, zIndex: 3, display: 'flex', gap: isMobile ? '12px' : '35px', justifyContent: 'center', alignItems: 'center', width: '100%', pointerEvents: 'none' }}
     >
       {CLOUD_LOGOS.map((logo, index) => (
-        <div key={index} style={{ width: isMobile ? '85px' : '110px', height: isMobile ? '85px' : '110px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div key={index} style={{ width: isMobile ? 'clamp(56px, 19vw, 85px)' : '110px', height: isMobile ? 'clamp(56px, 19vw, 85px)' : '110px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <img src={resolvePath(`assets/${logo}`)} alt={logo} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
         </div>
       ))}
@@ -216,7 +217,8 @@ const HeroSection = ({ isMobile, title }: { isMobile: boolean, title: string }) 
   </section>
 );
 
-export const ServicesPage = ({ isMobile }: { isMobile: boolean }) => {
+export const ServicesPage = () => {
+  const isMobile = useIsMobile(1024);
   const hash = typeof window !== 'undefined' ? window.location.hash : '';
   const router = useRouter();
   const navigate = (path: string) => router.push(path);
