@@ -16,15 +16,15 @@ const ABOUT_TEXTS: any = {
   ES: {
     titleStart: "Más que un proveedor, somos tu ",
     titleHighlight: "Socio de Ingeniería de Élite.",
-    paragraph: "Bocancorp fusiona software de alto nivel con nubes globales. Operamos desde EE. UU. y Colombia para diseñar sistemas escalables, seguros y siempre un paso adelante de la competencia.",
-    highlightPhrase: "EE. UU. y Colombia",
+    paragraph: "Bocancorp fusiona software de alto nivel con nubes globales. Operamos desde EE. UU., Aruba y Colombia para diseñar sistemas escalables, seguros y siempre un paso adelante de la competencia.",
+    highlightPhrase: "EE. UU., Aruba y Colombia",
     button: "EXPLORA LA DIFERENCIA"
   },
   EN: {
     titleStart: "More than just a vendor, we are your ",
     titleHighlight: "Elite Engineering Partner.",
-    paragraph: "Bocancorp fuses top-tier software with global cloud networks. Operating out of the US and Colombia, we design scalable, secure systems that keep you one step ahead of the competition.",
-    highlightPhrase: "the US and Colombia",
+    paragraph: "Bocancorp fuses top-tier software with global cloud networks. Operating out of the US, Aruba, and Colombia, we design scalable, secure systems that keep you one step ahead of the competition.",
+    highlightPhrase: "the US, Aruba, and Colombia",
     button: "DISCOVER THE DIFFERENCE"
   }
 };
